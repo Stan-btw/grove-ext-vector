@@ -390,7 +390,7 @@ export function WindowQuickSearch({
                     const trimmed = query.trim();
                     const label = submitRawQueryLabel
                       ? submitRawQueryLabel(trimmed)
-                      : t('ui.quickSearch.goToQuery', { query: trimmed });
+                      : (t as (k: string, p?: Record<string, unknown>) => string)('ui.quickSearch.goToQuery', { query: trimmed });
                     return (
                       <button
                         type="button"

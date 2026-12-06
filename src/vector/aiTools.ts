@@ -179,7 +179,7 @@ export function executeUpdateShape(doc: VectorDocument, params: UpdateShapeParam
   const updated = updateShapesDeep(doc.shapes, new Set([params.id]), (s) => ({
     ...s,
     ...params.props,
-  }));
+  } as typeof s));
 
   return {
     success: true,

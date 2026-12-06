@@ -133,9 +133,6 @@ export async function loadStoreFromDisk(current: VectorStore): Promise<VectorSto
 /** Relative "modified" label ("just now", "5 minutes ago"…). */
 export function relativeTime(timestamp: number): string {
   const seconds = Math.max(0, (Date.now() - timestamp) / 1000);
-  if (seconds < 45) return formatRelativeTime(0, 'second');
-  if (seconds < 3600) return formatRelativeTime(-Math.round(seconds / 60), 'minute');
-  if (seconds < 86400) return formatRelativeTime(-Math.round(seconds / 3600), 'hour');
-  if (seconds < 86400 * 30) return formatRelativeTime(-Math.round(seconds / 86400), 'day');
+  if (seconds < 86400 * 30) return formatRelativeTime(timestamp);
   return formatDate(timestamp);
 }
