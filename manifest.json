@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "id": "vector",
+  "name": "Vector Studio",
+  "description": "Full vector design studio with pages, layers, boolean ops, design lint/contrast audit, and code generation (React/Tailwind, CSS, SVG, .pen).",
+  "version": "1.0.0",
+  "sdk_version": "^1.0.0",
+  "author": {
+    "name": "Stan",
+    "url": "https://github.com/Stan-btw"
+  },
+  "repository": "https://github.com/Stan-btw/grove-ext-vector",
+  "category": "creative",
+  "icon": {
+    "lucide": "PenTool",
+    "sfSymbol": "pencil.and.outline",
+    "emoji": "✒️"
+  },
+  "runtime": "host-esm",
+  "entry": "dist/entry.js",
+  "keywords": [
+    "vector",
+    "figma",
+    "design",
+    "svg",
+    "canvas",
+    "ui",
+    "pen",
+    "audit"
+  ],
+  "capabilities": [
+    "spawn_windows",
+    "dashboard_tab",
+    "storage"
+  ],
+  "dashboard": {
+    "section": "creative",
+    "label": "Vector Studio",
+    "order": 25,
+    "embedded": true,
+    "popoutWindowId": "vector"
+  },
+  "launcher": {
+    "commands": [
+      {
+        "id": "open-vector",
+        "title": "Vector Studio",
+        "subtitle": "Figma-inspired vector editor with design audit, tokens, SVG/CSS/React export",
+        "keywords": [
+          "vector",
+          "figma",
+          "design",
+          "svg",
+          "canvas",
+          "ui",
+          "pen",
+          "audit"
+        ],
+        "icon": {
+          "emoji": "✒️"
+        },
+        "action": {
+          "type": "open_window",
+          "windowId": "vector"
+        }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "vector",
+      "label": "Vector Studio",
+      "width": 1240,
+      "height": 820,
+      "singleInstance": true
+    }
+  ],
+  "backend": {
+    "type": "none"
+  }
+}
